@@ -136,9 +136,6 @@ function AdminPanel() {
   const handleBanUser = async (e, data, index) => {
     e.preventDefault();
     console.log(data);
-    // let date = Date.now();
-    // date += 86400;
-    // console.log(date);
 
     const banDate = convertBanTime();
 
@@ -175,23 +172,23 @@ function AdminPanel() {
       {authErr ? (
         authErr
       ) : (
-        <div className="w-[1100px] h-max pb-8 bg-zinc-900 mx-auto mt-8 rounded-md">
+        <div className="w-11/12 xl:w-[1100px] h-max pb-8 bg-zinc-900 mx-auto mt-8 rounded-md">
           <h1 className="p-4 bg-zinc-950 text-2xl text-white rounded-tr-md rounded-tl-md">
             Admin Panel
           </h1>
           <form
             onSubmit={(e) => handleSearchUser(e, searchValue)}
-            className="mt-4 mx-auto flex gap-2 items-center justify-center"
+            className="mt-4 mx-auto flex flex-col sm:flex-row gap-2 items-center justify-center"
           >
             <input
-              className="w-4/6 rounded-md h-10 pl-4 pr-4 bg-zinc-950 text-white"
+              className="w-5/6 sm:w-4/6 rounded-md h-10 pl-4 pr-4 bg-zinc-950 text-white"
               placeholder="Search user"
               type="text"
               onChange={(e) => setSearchValue(e.target.value)}
             />
             <button
               type="submit"
-              className="w-32 h-10 rounded-md text-white text-lg cursor-pointer bg-indigo-500 hover:bg-indigo-600"
+              className="w-5/6 sm:w-32 h-10 rounded-md text-white text-lg cursor-pointer bg-indigo-500 hover:bg-indigo-600"
             >
               Search
             </button>
@@ -207,7 +204,7 @@ function AdminPanel() {
             ) : (
               users.map((user, index) => (
                 <div key={index}>
-                  <div className="flex mt-2 items-center text-lg gap-4 rounded-md h-18 bg-zinc-950 text-white">
+                  <div className="flex flex-col sm:flex-row mt-2 items-center text-lg gap-4 rounded-md h-max py-4 sm:py-2 bg-zinc-950 text-white">
                     <p className="pl-4">{user.username}</p>
                     <p>
                       {" "}
@@ -218,27 +215,29 @@ function AdminPanel() {
                     </p>
                     <button
                       onClick={() => handleUserTab("balance", index)}
-                      className="h-8 w-24 text-base border-2 border-white rounded-sm cursor-pointer hover:border-3"
+                      className="h-8 w-11/12 sm:w-24 text-base border-2 border-white rounded-sm cursor-pointer hover:border-3"
                     >
                       Change
                     </button>
-                    <button
-                      onClick={() => handleUserTab("ban", index)}
-                      className={`w-32 h-9 text-lg border-2 rounded-sm cursor-pointer  ml-auto mr-4 hover:border-3`}
-                      style={
-                        user.role === "banned"
-                          ? {
-                              borderColor: "oklch(79.2% 0.209 151.711)",
-                              color: "oklch(79.2% 0.209 151.711)",
-                            }
-                          : {
-                              borderColor: "oklch(70.4% 0.191 22.216)",
-                              color: "oklch(70.4% 0.191 22.216)",
-                            }
-                      }
-                    >
-                      {user.role === "banned" ? "Unban" : "Ban"}
-                    </button>
+                    <div className="flex justify-center sm:justify-end ml-auto w-full sm:w-36">
+                      <button
+                        onClick={() => handleUserTab("ban", index)}
+                        className={`w-11/12 mx-auto sm:w-32 h-9 text-lg border-2 rounded-sm cursor-pointer  ml-4 sm:ml-auto mr-4 hover:border-3`}
+                        style={
+                          user.role === "banned"
+                            ? {
+                                borderColor: "oklch(79.2% 0.209 151.711)",
+                                color: "oklch(79.2% 0.209 151.711)",
+                              }
+                            : {
+                                borderColor: "oklch(70.4% 0.191 22.216)",
+                                color: "oklch(70.4% 0.191 22.216)",
+                              }
+                        }
+                      >
+                        {user.role === "banned" ? "Unban" : "Ban"}
+                      </button>
+                    </div>
                   </div>
                   {userTab === index && (
                     <div className="bg-zinc-800 h-max pt-4 pb-4">
@@ -256,18 +255,19 @@ function AdminPanel() {
                         </div>
                       )}
                       {tabType === "balance" ? (
-                        <div className=" flex items-center">
+                        <div className=" flex flex-col sm:flex-row items-center">
                           <form
+                            className="flex w-full items-center flex-col sm:flex-row gap-4 sm:gap-0"
                             onSubmit={(e) => handleUpdateBalance(e, user.id)}
                           >
                             <input
                               defaultValue={user.balance}
-                              className="w-32 ml-8 border-2 text-white text-lg pl-2 pr-2 text-center border-indigo-500 rounded-sm h-9 bg-zinc-900"
+                              className="w-5/6 sm:w-32 ml-0 sm:ml-8 border-2 text-white text-lg pl-2 pr-2 text-center border-indigo-500 rounded-sm h-9 bg-zinc-900"
                               type="Number"
                               onChange={(e) => setBalance(e.target.value)}
                             />
                             <button
-                              className="w-32 cursor-pointer h-9 bg-indigo-500 text-white rounded-sm ml-4 hover:bg-indigo-600"
+                              className="w-5/6 sm:w-32 cursor-pointer h-9 bg-indigo-500 text-white rounded-sm ml-0 sm:ml-4 hover:bg-indigo-600"
                               type="submit"
                             >
                               Update Balance
@@ -278,7 +278,7 @@ function AdminPanel() {
                         <div>
                           {isResponseMsg && tabType === "ban" && (
                             <div
-                              className={`h-8 w-max pr-4 ml-8 border-2 rounded-sm mb-12 flex items-center bg-zinc-950`}
+                              className={`py-1 w-4/6 sm:w-max pr-4 ml-2 sm:ml-8 border-2 rounded-sm mb-12 flex items-center bg-zinc-950`}
                               style={{ borderColor: responseStyle }}
                             >
                               <p
@@ -291,7 +291,7 @@ function AdminPanel() {
                           )}
 
                           <form
-                            className="flex mt-6 items-center"
+                            className="flex flex-col lg:flex-row mt-6 items-center"
                             onSubmit={(e) =>
                               handleBanUser(
                                 e,
@@ -304,32 +304,32 @@ function AdminPanel() {
                             }
                           >
                             {user.role === "user" || user.role === "admin" ? (
-                              <div>
-                                <p className="ml-8 -mt-10 pt-2 pb-2 mx-auto text-indigo-500">
+                              <div className="flex flex-col items-center lg:block">
+                                <p className="ml-0 lg:ml-8 -mt-10 pt-2 pb-2  text-indigo-500">
                                   Setting ban time to zero or leaving it blank
                                   bans user permanently
                                 </p>
-                                <label className="text-white text-lg ml-8">
+                                <label className="text-white text-lg ml-0 lg:ml-8">
                                   Days
                                 </label>
                                 <input
-                                  className="w-20  border-2 ml-2 text-white text-lg pl-2 pr-2 text-center border-indigo-500 rounded-sm h-9 bg-zinc-900"
+                                  className="w-5/6 lg:w-20  border-2 ml-0 lg:ml-2 text-white text-lg pl-2 pr-2 text-center border-indigo-500 rounded-sm h-9 bg-zinc-900"
                                   type="Number"
                                   onChange={(e) => setDays(e.target.value)}
                                 />
-                                <label className="text-white text-lg ml-8">
+                                <label className="text-white text-lg ml-0 lg:ml-8">
                                   Hours
                                 </label>
                                 <input
-                                  className="w-20  border-2 ml-2 text-white text-lg pl-2 pr-2 text-center border-indigo-500 rounded-sm h-9 bg-zinc-900"
+                                  className="w-5/6 lg:w-20  border-2 ml-0 lg:ml-2 text-white text-lg pl-2 pr-2 text-center border-indigo-500 rounded-sm h-9 bg-zinc-900"
                                   type="Number"
                                   onChange={(e) => setHours(e.target.value)}
                                 />
-                                <label className="text-white text-lg ml-8">
+                                <label className="text-white text-lg ml-0 lg:ml-8">
                                   Minutes
                                 </label>
                                 <input
-                                  className="w-20  border-2 ml-2 text-white text-lg pl-2 pr-2 text-center border-indigo-500 rounded-sm h-9 bg-zinc-900"
+                                  className="w-5/6 lg:w-20  border-2 ml-0 lg:ml-2 text-white text-lg pl-2 pr-2 text-center border-indigo-500 rounded-sm h-9 bg-zinc-900"
                                   type="Number"
                                   onChange={(e) => setMinutes(e.target.value)}
                                 />
@@ -343,7 +343,7 @@ function AdminPanel() {
                             )}
 
                             <button
-                              className="w-32 cursor-pointer h-9 border-2 border-red-500 text-red-400 rounded-sm ml-4 hover:border-3"
+                              className="w-4/6 sm:w-48 lg:w-32 mt-4 lg:mt-0 cursor-pointer h-9 border-2 border-red-500 text-red-400 rounded-sm ml-0 lg:ml-4 hover:border-3"
                               type="submit"
                               style={
                                 user.role === "banned"

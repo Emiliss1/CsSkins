@@ -1,6 +1,12 @@
 import { Exclude } from 'class-transformer';
 import { User } from 'src/auth/user.entity';
-import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import {
+  Column,
+  Entity,
+  JoinColumn,
+  ManyToOne,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
 
 @Entity()
 export class Skin {
@@ -19,7 +25,16 @@ export class Skin {
   @Column()
   rarity: string;
 
+  @Column({ default: 0 })
+  price: number;
+
+  @Column({ default: false })
+  inMarket: boolean;
+
   @ManyToOne((_) => User, (user) => user.skins, { eager: false })
-  @Exclude({ toPlainOnly: true })
+  // @Exclude({ toPlainOnly: true })
   user: User;
+
+  @Column()
+  userId: string;
 }

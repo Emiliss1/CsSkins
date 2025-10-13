@@ -30,6 +30,7 @@ import { UpdatePasswordDto } from './dto/update-password.dto';
 export class UserController {
   constructor(private userService: UserService) {}
 
+  @Roles(Role.BANNED, Role.USER, Role.ADMIN)
   @Get('/profile')
   getProfile(@GetUser() user: User) {
     return {
@@ -72,5 +73,10 @@ export class UserController {
     @Body() updatePasswordDto: UpdatePasswordDto,
   ): Promise<string> {
     return this.userService.updatePassword(user, updatePasswordDto);
+  }
+
+  @Get('/unbanusers')
+  unbanUsers(): Promise<void> {
+    return this.userService.unbanUsers();
   }
 }

@@ -14,12 +14,16 @@ import * as bcrypt from 'bcrypt';
 import { JwtService } from '@nestjs/jwt';
 import { JwtPayLoad } from 'src/auth/jwt-payload-interface';
 import { UpdatePasswordDto } from './dto/update-password.dto';
+import { CronJob } from 'cron';
+import { SchedulerRegistry } from '@nestjs/schedule';
+import { Role } from 'src/auth/roles.enum';
 
 @Injectable()
 export class UserRepository extends Repository<User> {
   constructor(
     dataSource: DataSource,
     private jwtService: JwtService,
+    private schedulerRegistry: SchedulerRegistry,
   ) {
     super(User, dataSource.createEntityManager());
   }
@@ -131,5 +135,42 @@ export class UserRepository extends Repository<User> {
     }
     await this.save(user);
     return 'Password was successfully changed';
+  }
+
+  async unbanUsers(): Promise<void> {
+    const query = this.createQueryBuilder('user');
+
+    query.where("user.role = 'banned'");
+
+    const bannedUsers = query.getMany();
+
+    (await bannedUsers).forEach(async (user) => {
+      const banTime = +user.bannedTime - Date.now();
+
+      const cronJobs = this.schedulerRegistry.getCronJobs();
+      const cronJobsKeys = [...cronJobs.keys()];
+      const foundCronJob = cronJobsKeys.find((job) => job === user.id);
+      if (banTime > 0) {
+        if (foundCronJob) return;
+        const job = new CronJob(new Date(Date.now() + banTime), async () => {
+          user.role = Role.USER;
+          user.bannedTime = '0';
+          this.schedulerRegistry.deleteCronJob(user.id);
+          await this.save(user);
+        });
+
+        this.schedulerRegistry.addCronJob(user.id, job);
+        job.start();
+      }
+      if (banTime < 0 && +user.bannedTime !== 0) {
+        user.role = Role.USER;
+        user.bannedTime = '0';
+
+        if (foundCronJob) {
+          this.schedulerRegistry.deleteCronJob(user.id);
+        }
+        await this.save(user);
+      }
+    });
   }
 }

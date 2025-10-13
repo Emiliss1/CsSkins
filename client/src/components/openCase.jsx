@@ -219,22 +219,24 @@ function openCase() {
     <div>
       <Navbar balanceData={balance} />
       {authErr || (
-        <div className="w-[1100px] h-124  bg-zinc-900 mx-auto mt-8 rounded-lg">
+        <div className="w-11/12 xl:w-[1100px] h-124  bg-zinc-900 mx-auto mt-8 rounded-lg">
           <div className="h-14 rounded-tr-lg rounded-tl-lg flex items-center justify-center bg-zinc-950">
             <h1 className="text-white text-center text-xl ">{crate?.name}</h1>
           </div>
 
           {unlockedScreen && (
-            <div className="w-[800px]  rounded-lg  h-96 absolute z-30  left-1/2 transform -translate-x-1/2 ">
+            <div className="w-11/12 xl:w-[800px]  rounded-lg  h-96 absolute z-30  left-1/2 transform -translate-x-1/2 ">
               <div className=" w-max mx-auto rounded-lg">
                 <img
-                  className="w-88 pr-8 mt-8 mx-auto"
+                  className="w-64 sm:w-88 pr-8 mt-8 mx-auto"
                   src={unlockedSkin?.image}
                   alt=""
                 />
               </div>
 
-              <h2 className={`text-2xl text-center font-bold text-white`}>
+              <h2
+                className={`text-lg sm:text-2xl text-center font-bold text-white`}
+              >
                 You unlocked
                 <span style={{ color: unlockedSkin?.rarity.color }}>
                   {" "}
@@ -254,7 +256,7 @@ function openCase() {
           )}
 
           <div className={`bg-zinc-900 ${blurred}`}>
-            <div className="mx-auto mb-8 mt-20 relative w-[1000px] h-[200px]  rounded-sm overflow-hidden">
+            <div className="mx-auto mb-8 mt-20 relative w-11/12 xl:w-[1000px] h-[200px]  rounded-sm overflow-hidden">
               <div
                 ref={rollerRef}
                 className=" w-[99999px] h-[200px] flex items-center bg-zinc-800 transition-all duration-10000 ease-in-out"
@@ -299,16 +301,16 @@ function openCase() {
         </div>
       )}
 
-      <div className="w-[1100px] mb-24 h-max bg-zinc-900 mx-auto mt-8 pb-8 rounded-lg">
+      <div className="w-11/12 xl:w-[1100px] mb-24 h-max bg-zinc-900 mx-auto mt-8 pb-8 rounded-lg">
         <h1 className="bg-zinc-950 pt-4 pb-4 pl-8 rounded-tl-lg rounded-tr-lg text-2xl text-white">
           Contains
         </h1>
 
-        <div className="mt-4 flex flex-wrap pl-18  gap-4">
+        <div className="mt-4 flex  flex-wrap pl-0 sm:pl-18  gap-4">
           {skins?.map((skin, index) => (
             <div
               key={index}
-              className="w-56 rounded-md pt-2 flex flex-col text-white h-44 mt-4 bg-zinc-950"
+              className="w-56 rounded-md pt-2 flex flex-col mx-auto sm:mx-0 text-white h-44 mt-4 bg-zinc-950"
             >
               <img className="w-32 mx-auto" src={skin.image} alt="" />
               <p className="text-center pl-2 pt-2 pr-2 flex-grow">

@@ -53,17 +53,46 @@ export class AdminRepository extends Repository<User> {
 
     const found = await this.findOne({ where: { id } });
 
+    const cronJobs = this.schedulerRegistry.getCronJobs();
+    const cronJobKeys = [...cronJobs.keys()];
+
     if (!found) throw new NotFoundException(`user was not found`);
 
     if (role === 'user') {
       found.role = Role.BANNED;
       found.bannedTime = bannedTime;
+
+      const foundCronJob = cronJobKeys.find((job) => job === found.id);
+
+      const banTime = +bannedTime - Date.now();
+
+      if (foundCronJob) {
+        this.schedulerRegistry.deleteCronJob(found.id);
+      }
+
+      const job = new CronJob(new Date(Date.now() + banTime), async () => {
+        found.role = Role.USER;
+        found.bannedTime = '0';
+        this.schedulerRegistry.deleteCronJob(found.id);
+        await this.save(found);
+      });
+
+      this.schedulerRegistry.addCronJob(found.id, job);
+      job.start();
+
       await this.save(found);
       return `You successfully banned user (${found.username})`;
     }
     if (role === 'banned') {
       found.role = Role.USER;
       found.bannedTime = '0';
+
+      const foundCronJob = cronJobKeys.find((job) => job === found.id);
+
+      if (foundCronJob) {
+        this.schedulerRegistry.deleteCronJob(found.id);
+      }
+
       await this.save(found);
       return `You successfully unbanned user (${found.username})`;
     }
@@ -91,7 +120,7 @@ export class AdminRepository extends Repository<User> {
       if (banTime > 0) {
         const cronJobs = this.schedulerRegistry.getCronJobs();
         const cronJobsKeys = [...cronJobs.keys()]; //cron job names array
-        const foundCronJob = cronJobsKeys.find((job) => job === user.username); //cron job name of user that tries to log in
+        const foundCronJob = cronJobsKeys.find((job) => job === user.id); //cron job name of user that tries to log in
 
         if (foundCronJob) return user.bannedTime;
         const job = new CronJob(
@@ -99,12 +128,12 @@ export class AdminRepository extends Repository<User> {
           async () => {
             user.role = Role.USER;
             user.bannedTime = '0';
-            this.schedulerRegistry.deleteCronJob(user.username);
+            this.schedulerRegistry.deleteCronJob(user.id);
             await this.save(user);
           },
         );
 
-        this.schedulerRegistry.addCronJob(user.username, job);
+        this.schedulerRegistry.addCronJob(user.id, job);
         job.start();
         return user.bannedTime;
       } else {

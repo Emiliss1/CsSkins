@@ -1,7 +1,14 @@
 import { Skin } from 'src/skins/skin-entity';
-import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
+import {
+  Column,
+  Entity,
+  JoinColumn,
+  OneToMany,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
 import { Role } from './roles.enum';
 import { Exclude } from 'class-transformer';
+import { MarketSkin } from 'src/market/market-skin-entity';
 
 @Entity()
 export class User {
@@ -29,4 +36,9 @@ export class User {
 
   @OneToMany((_) => Skin, (skin) => skin.user, { eager: true })
   skins: Skin[];
+
+  // @OneToMany((_) => MarketSkin, (marketSkin) => marketSkin.user, {
+  //   eager: true,
+  // })
+  // marketSkins: MarketSkin[];
 }

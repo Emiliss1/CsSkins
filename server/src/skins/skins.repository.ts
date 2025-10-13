@@ -20,6 +20,7 @@ export class SkinsRepository extends Repository<Skin> {
       color,
       rarity,
       user,
+      userId: user.id,
     });
 
     await this.save(skin);
@@ -28,9 +29,10 @@ export class SkinsRepository extends Repository<Skin> {
   async getSkins(user: User): Promise<Skin[]> {
     const query = this.createQueryBuilder('skin');
 
-    query.where({ user });
+    query.where({ user, inMarket: false });
 
     const tasks = await query.getMany();
+
     return tasks;
   }
 }

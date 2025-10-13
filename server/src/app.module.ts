@@ -6,6 +6,7 @@ import { CasesModule } from './cases/cases.module';
 import { AdminModule } from './admin/admin.module';
 import { ScheduleModule } from '@nestjs/schedule';
 import { UserModule } from './user/user.module';
+import { MarketModule } from './market/market.module';
 
 @Module({
   imports: [
@@ -25,6 +26,7 @@ import { UserModule } from './user/user.module';
     CasesModule,
     AdminModule,
     UserModule,
+    MarketModule,
   ],
 })
 export class AppModule {}

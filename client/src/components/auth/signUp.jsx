@@ -42,7 +42,7 @@ function SignUp() {
   return (
     <div>
       <Navbar />
-      <div className="w-[600px] mt-44 rounded-sm h-max pb-8 bg-zinc-900 mx-auto">
+      <div className="w-5/6 md:w-[600px] mt-44 rounded-sm h-max pb-8 bg-zinc-900 mx-auto">
         <h1 className="text-2xl rounded-tl-sm rounded-tr-sm text-white bg-zinc-950 pt-4 pb-4 text-center">
           Sign Up
         </h1>
@@ -54,7 +54,7 @@ function SignUp() {
 
         <form
           onSubmit={handleSignUp}
-          className="text-white flex flex-col mt-4 mx-auto w-108"
+          className="text-white flex flex-col mt-4 mx-auto w-5/6 md:w-108"
         >
           <label className="text-lg">Username</label>
           <input
@@ -80,7 +80,7 @@ function SignUp() {
             Register
           </button>
         </form>
-        <p className="text-white pl-21 pt-4">
+        <p className="text-white pl-8 sm:pl-21 pt-4">
           Already have an account?{" "}
           <span
             onClick={handleNavigation}

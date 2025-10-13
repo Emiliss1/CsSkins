@@ -162,7 +162,7 @@ function Profile() {
         updatedUsername={updatedUsername}
       />
       {authErr || (
-        <div className="w-[1100px] h-max pb-8 bg-zinc-900 mx-auto mt-8 rounded-md">
+        <div className="w-11/12 xl:w-[1100px] h-max pb-8 bg-zinc-900 mx-auto mt-8 rounded-md">
           <div className="w-full text-white h-52 bg-zinc-950 pt-2 rounded-tl-md  rounded-tr-md">
             <div className="flex justify-end">
               <button
@@ -172,20 +172,20 @@ function Profile() {
                 Settings
               </button>
             </div>
-            <div className="flex mt-4 items-center">
-              <div className="w-44 h-44 bg-zinc-800 ml-16">
+            <div className="flex mt-14 sm:mt-4 items-center">
+              <div className="w-28 h-28 sm:w-44 sm:h-44 bg-zinc-800 ml-4 sm:ml-16">
                 <img
-                  className="w-44 h-44  border-1 border-zinc-300"
+                  className="w-28 h-28  sm:w-44 sm:h-44  border-1 border-zinc-300"
                   src={userProfileImg}
                   alt=""
                 />
               </div>
-              <div className="w-32 h-10 bg-zinc-800 border-2 border-indigo-500 flex items-center justify-center ml-8">
-                <p className="text-2xl">{username}</p>
+              <div className="w-24 sm:w-32 h-8 sm:h-10 bg-zinc-800 border-2 border-indigo-500 flex items-center justify-center ml-4 sm:ml-8">
+                <p className="text-lg sm:text-2xl">{username}</p>
               </div>
             </div>
           </div>
-          <div className="w-10/12 text-white mt-24 mx-auto">
+          <div className="w-11/12 sm:w-10/12 text-white mt-24 mx-auto">
             {isSettings ? (
               <div>
                 <h1 className="text-2xl pl-8 pb-4  text-white">Settings</h1>
@@ -214,13 +214,13 @@ function Profile() {
                   )}
 
                   <form
-                    className="flex mt-2 ml-4 items-center gap-4"
+                    className="flex flex-col sm:flex-row mt-2 ml-0 sm:ml-4 items-center gap-4"
                     onSubmit={handleChangeImage}
                   >
-                    <div className="w-68 rounded-md flex items-center justify-center h-20 bg-zinc-950">
+                    <div className="w-11/12 sm:w-68 rounded-md flex items-center justify-center h-20 bg-zinc-950">
                       <input
                         onChange={(e) => setProfileImg(e.target.files[0])}
-                        className="bg-zinc-900 file:bg-indigo-500 file:h-10 file:px-2 rounded-lg file:cursor-pointer hover:file:bg-indigo-600 w-54 h-10 placeholder-gray-400"
+                        className="bg-zinc-900 file:bg-indigo-500 file:h-10 file:px-2 rounded-lg file:cursor-pointer hover:file:bg-indigo-600 w-11/12 sm:w-54 h-10 placeholder-gray-400"
                         type="file"
                       />
                     </div>
@@ -262,7 +262,7 @@ function Profile() {
                       New username
                     </label>
                     <input
-                      className="w-64 mt-2 h-9 px-4 border-1 border-zinc-700 rounded-sm bg-zinc-800"
+                      className="w-11/12 sm:w-64 mt-2 h-9 px-4 border-1 border-zinc-700 rounded-sm bg-zinc-800"
                       placeholder="Your new username"
                       value={newUsername}
                       onChange={(e) => setNewUsername(e.target.value)}
@@ -272,7 +272,7 @@ function Profile() {
                       Password
                     </label>
                     <input
-                      className="w-64 mt-2 h-9 px-4 border-1 border-zinc-700 rounded-sm bg-zinc-800"
+                      className="w-11/12 sm:w-64 mt-2 h-9 px-4 border-1 border-zinc-700 rounded-sm bg-zinc-800"
                       placeholder="your password"
                       value={usernamePass}
                       onChange={(e) => setUsernamePass(e.target.value)}
@@ -280,7 +280,7 @@ function Profile() {
                     />
                     <button
                       type="submit"
-                      className="w-64 border-2 h-10 mt-4 rounded-sm border-indigo-500 text-indigo-500 cursor-pointer hover:border-indigo-600 hover:text-indigo-600"
+                      className="w-11/12 sm:w-64 border-2 h-10 mt-4 rounded-sm border-indigo-500 text-indigo-500 cursor-pointer hover:border-indigo-600 hover:text-indigo-600"
                     >
                       Change username
                     </button>
@@ -318,7 +318,7 @@ function Profile() {
                       Current password
                     </label>
                     <input
-                      className="w-64 mt-2 h-9 px-4 border-1 border-zinc-700 rounded-sm bg-zinc-800"
+                      className="w-11/12 sm:w-64 mt-2 h-9 px-4 border-1 border-zinc-700 rounded-sm bg-zinc-800"
                       placeholder="Your current password"
                       value={curPassword}
                       onChange={(e) => setCurPassword(e.target.value)}
@@ -328,7 +328,7 @@ function Profile() {
                       New Password
                     </label>
                     <input
-                      className="w-64 mt-2 h-9 px-4 border-1 border-zinc-700 rounded-sm bg-zinc-800"
+                      className="w-11/12 sm:w-64 mt-2 h-9 px-4 border-1 border-zinc-700 rounded-sm bg-zinc-800"
                       placeholder="your new password"
                       value={newPassword}
                       onChange={(e) => setNewPassword(e.target.value)}
@@ -338,7 +338,7 @@ function Profile() {
                       Confirm new Password
                     </label>
                     <input
-                      className="w-64 mt-2 h-9 px-4 border-1 border-zinc-700 rounded-sm bg-zinc-800"
+                      className="w-11/12 sm:w-64 mt-2 h-9 px-4 border-1 border-zinc-700 rounded-sm bg-zinc-800"
                       placeholder="Confirm your new password"
                       value={confNewPassword}
                       onChange={(e) => setConfNewPassword(e.target.value)}
@@ -346,7 +346,7 @@ function Profile() {
                     />
                     <button
                       type="submit"
-                      className="w-64 border-2 h-10 mt-4 rounded-sm border-indigo-500 text-indigo-500 cursor-pointer hover:border-indigo-600 hover:text-indigo-600"
+                      className="w-11/12 sm:w-64 border-2 h-10 mt-4 rounded-sm border-indigo-500 text-indigo-500 cursor-pointer hover:border-indigo-600 hover:text-indigo-600"
                     >
                       Change Password
                     </button>

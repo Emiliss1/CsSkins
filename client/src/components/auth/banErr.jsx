@@ -42,12 +42,30 @@ export function BanErr() {
       }
     };
     checkIsBanned();
+
+    const getUser = async () => {
+      try {
+        const response = await axios.get(
+          "http://localhost:3000/user/profile",
+          tokenHeader
+        );
+        console.log(response);
+        if (response) {
+          if (!(response.data.role === "banned")) {
+            navigate("/");
+          }
+        }
+      } catch (err) {
+        console.log(err);
+      }
+    };
+    getUser();
   }, []);
 
   return (
     <div>
       <Navbar />
-      <div className="w-[600px] h-max pb-8 bg-zinc-900 mx-auto mt-8 rounded-md">
+      <div className="w-5/6 lg:w-[600px] h-max pb-8 bg-zinc-900 mx-auto mt-8 rounded-md">
         <h1 className="py-4 bg-zinc-950 text-2xl rounded-tl-md rounded-tr-md text-white text-center">
           You are banned!
         </h1>

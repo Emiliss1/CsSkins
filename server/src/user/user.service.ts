@@ -39,4 +39,8 @@ export class UserService {
   ): Promise<string> {
     return this.userRepository.updatePassword(user, updatePasswordDto);
   }
+
+  async unbanUsers(): Promise<void> {
+    return this.userRepository.unbanUsers();
+  }
 }

@@ -142,7 +142,7 @@ function Main() {
       {authErr ? (
         authErr
       ) : (
-        <div className="w-[1100px] bg-zinc-900 mt-16 mb-8 mt-4rounded-lg mx-auto h-max pb-8">
+        <div className="w-11/12 xl:w-[1100px] bg-zinc-900 mt-16 mb-8 mt-4rounded-lg mx-auto h-max pb-8">
           <div className="text-white flex itmes-center w-full rounded-tl-lg rounded-tr-lg bg-zinc-950">
             <h1 className="pt-4 text-2xl  pb-4 pl-8">Cases</h1>
             {isAdmin && (
@@ -156,10 +156,12 @@ function Main() {
               </div>
             )}
           </div>
+          {/* admin case panel */}
+
           {casePanel ? (
             <div className="h-max ">
-              <div className="flex mt-4 gap-8">
-                <div className="w-1/2 h-max ml-4 rounded-md bg-zinc-800">
+              <div className="flex-col flex mx-auto lg:flex-row mt-4 gap-8">
+                <div className="w-11/12 mx-auto lg:w-1/2 h-max lg:ml-4 rounded-md bg-zinc-800">
                   <h1 className="text-white bg-zinc-950 text-center py-2 rounded-tl-md rounded-tr-md text-2xl">
                     Select case
                   </h1>
@@ -172,11 +174,11 @@ function Main() {
                     {cases?.map((item, index) => (
                       <div
                         onClick={() => setSelectedCase(item)}
-                        className="flex cursor-pointer flex text-white mx-auto justify-center items-center pt-4 pb-4 rounded-xl mt-8 w-108 hover:bg-zinc-900"
+                        className="flex flex-col sm:flex-row cursor-pointer  text-white mx-auto justify-center items-center pt-4 pb-4 rounded-xl mt-8 w-max sm:w-108 hover:bg-zinc-900"
                         key={index}
                       >
                         <img
-                          className="h-24 mx-auto w-36"
+                          className="h-24 mx-auto  w-36"
                           src={item.image}
                         ></img>
                         <p className="mx-auto text-lg">{item.name}</p>
@@ -184,7 +186,7 @@ function Main() {
                     ))}
                   </div>
                 </div>
-                <div className="w-1/2 h-96 mr-4 rounded-md bg-zinc-800">
+                <div className="w-11/12 mx-auto mt-4 lg:mt-0 lg:w-1/2 h-max  h-max lg:mr-4 rounded-md bg-zinc-800">
                   <h1 className="text-white bg-zinc-950 text-center py-2 rounded-tl-md rounded-tr-md text-2xl">
                     Active cases
                   </h1>
@@ -197,7 +199,7 @@ function Main() {
                     {" "}
                     {activeCases?.map((item, index) => (
                       <div
-                        className="flex flex text-white mx-auto justify-center items-center pt-4 pb-4 rounded-xl mt-8 w-108 hover:bg-zinc-900"
+                        className="flex flex-col sm:flex-row text-white justify-center mx-auto items-center pt-4 pb-4 rounded-xl mt-8 w-max sm:w-108 hover:bg-zinc-900"
                         key={index}
                       >
                         <img
@@ -207,7 +209,7 @@ function Main() {
                         <p className="mx-auto text-lg">{item.name}</p>
                         <button
                           onClick={() => handleRemoveCase(item, index)}
-                          className="w-10 cursor-pointer h-8 mr-2 bg-white text-black rounded-md"
+                          className="w-5/6 sm:w-10 cursor-pointer h-8 mr-2 bg-white text-black rounded-md"
                         >
                           <FaTrash className="mx-auto" />
                         </button>
@@ -255,14 +257,18 @@ function Main() {
               )}
             </div>
           ) : (
+            //  ---------------
             <div className="flex gap-4 pl-3  flex-wrap">
               {activeCases.length > 0 ? (
                 activeCases?.map((item, index) => (
                   <div
-                    className="flex flex-col text-white  pt-4 pb-4 rounded-xl mt-8 w-64"
+                    className="flex flex-col text-white mx-auto md:mx-0 pt-4 pb-4 rounded-xl mt-8 w-64"
                     key={index}
                   >
-                    <img className="h-24 mx-auto w-36" src={item.image}></img>
+                    <img
+                      className="sm:h-24 mx-auto sm:w-36 h-32 w-44"
+                      src={item.image}
+                    ></img>
                     <p className="mx-auto pt-4">{item.name}</p>
                     <div className="flex justify-center">
                       <button

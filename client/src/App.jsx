@@ -8,6 +8,7 @@ import Inventory from "./components/inventory";
 import AdminPanel from "./components/adminPanel";
 import { BanErr } from "./components/auth/banErr";
 import Profile from "./components/profile";
+import Market from "./components/market/market";
 
 function App() {
   return (
@@ -22,6 +23,7 @@ function App() {
           <Route path="admin" element={<AdminPanel />}></Route>
           <Route path="banned" element={<BanErr />}></Route>
           <Route path="profile" element={<Profile />}></Route>
+          <Route path="market" element={<Market />}></Route>
         </Routes>
       </BrowserRouter>
     </>
